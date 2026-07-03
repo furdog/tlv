@@ -1,0 +1,950 @@
+<?xml version="1.0"?>
+<dumps language="c">
+  <platform name="native" char_bit="8" short_bit="16" int_bit="32" long_bit="32" long_long_bit="64" pointer_bit="64" wchar_t_bit="16" size_t_bit="64"/>
+  <rawtokens>
+    <file index="0" name="fmem.h"/>
+    <tok fileIndex="0" linenr="1" column="1" str="/**x * @file fmem.hx * @brief POSIX-like I/O library to stream into memory (Hardware-Agnostic)x *x * A library to stream into a memory, using POSIX-like file functions.x * The design is hardware-agnostic, requiring an external adaptation layerx * for hardware interaction.x *x * **Conventions:**x * C89, Linux kernel style, MISRA, rule of 10, No hardware specific code,x * only generic C and some binding layer. Be extra specific about types.x *x * Naming Convention Standard:x * Use scientific units with short qualifier prefixes where possible:x * Pattern: [property_description]_[qualifier][scale][unit]_[offset]_[type]x * Examples:x * - timer_r10ms_u8        (Resolution: 10ms/bit, Type: uint8_t)x * - power_r150w           (Resolution: 150W/bit or 0.15kwt/bit)x * - soc_r0p1pct_u16       (Resolution: 0.1%/bit, Type: uint16_t)x * - carbon_q5mol_u32      (Quantity:   5mol/unit, Type: uint32_t)x * - speed_r0p5kmh_offn500 (Resolution: 0.5km/h, Offset: -500)x * - prescaler_r1div7      (Resolution: 1/7 or 0,142857...)x *x * ```LICENSEx * Copyright (c) 2025 furdog &lt;https://github.com/furdog&gt;x *x * SPDX-License-Identifier: 0BSDx * ```x *x * Be free, be wise and take care of yourself!x * With best wishes and respect, furdogx */"/>
+    <tok fileIndex="0" linenr="34" column="1" str="#"/>
+    <tok fileIndex="0" linenr="34" column="2" str="include"/>
+    <tok fileIndex="0" linenr="34" column="10" str="&lt;assert.h&gt;"/>
+    <tok fileIndex="0" linenr="35" column="1" str="#"/>
+    <tok fileIndex="0" linenr="35" column="2" str="include"/>
+    <tok fileIndex="0" linenr="35" column="10" str="&lt;stdint.h&gt;"/>
+    <tok fileIndex="0" linenr="36" column="1" str="#"/>
+    <tok fileIndex="0" linenr="36" column="2" str="include"/>
+    <tok fileIndex="0" linenr="36" column="10" str="&lt;stdio.h&gt;"/>
+    <tok fileIndex="0" linenr="38" column="1" str="#"/>
+    <tok fileIndex="0" linenr="38" column="2" str="ifndef"/>
+    <tok fileIndex="0" linenr="38" column="9" str="FMEM_LOG"/>
+    <tok fileIndex="0" linenr="39" column="1" str="#"/>
+    <tok fileIndex="0" linenr="39" column="2" str="define"/>
+    <tok fileIndex="0" linenr="39" column="9" str="FMEM_LOG"/>
+    <tok fileIndex="0" linenr="39" column="18" str="("/>
+    <tok fileIndex="0" linenr="39" column="19" str="void"/>
+    <tok fileIndex="0" linenr="39" column="23" str=")"/>
+    <tok fileIndex="0" linenr="40" column="1" str="#"/>
+    <tok fileIndex="0" linenr="40" column="2" str="endif"/>
+    <tok fileIndex="0" linenr="42" column="1" str="/* RFC1071 Used to calculate checksums in real time.   It&apos;s planned to be a part of any fmem buffer. */"/>
+    <tok fileIndex="0" linenr="44" column="1" str="uint16_t"/>
+    <tok fileIndex="0" linenr="44" column="10" str="fmem_csum_region"/>
+    <tok fileIndex="0" linenr="44" column="26" str="("/>
+    <tok fileIndex="0" linenr="44" column="27" str="const"/>
+    <tok fileIndex="0" linenr="44" column="33" str="uint8_t"/>
+    <tok fileIndex="0" linenr="44" column="41" str="*"/>
+    <tok fileIndex="0" linenr="44" column="42" str="src"/>
+    <tok fileIndex="0" linenr="44" column="45" str=","/>
+    <tok fileIndex="0" linenr="44" column="47" str="const"/>
+    <tok fileIndex="0" linenr="44" column="53" str="uint32_t"/>
+    <tok fileIndex="0" linenr="44" column="62" str="len"/>
+    <tok fileIndex="0" linenr="44" column="65" str=")"/>
+    <tok fileIndex="0" linenr="45" column="1" str="{"/>
+    <tok fileIndex="0" linenr="46" column="2" str="uint32_t"/>
+    <tok fileIndex="0" linenr="46" column="11" str="i"/>
+    <tok fileIndex="0" linenr="46" column="12" str=";"/>
+    <tok fileIndex="0" linenr="48" column="2" str="/* Compute Internet Checksum for &quot;count&quot; bytesxx *         beginning at location &quot;addr&quot;. */"/>
+    <tok fileIndex="0" linenr="50" column="2" str="register"/>
+    <tok fileIndex="0" linenr="50" column="11" str="uint32_t"/>
+    <tok fileIndex="0" linenr="50" column="20" str="sum"/>
+    <tok fileIndex="0" linenr="50" column="24" str="="/>
+    <tok fileIndex="0" linenr="50" column="26" str="0u"/>
+    <tok fileIndex="0" linenr="50" column="28" str=";"/>
+    <tok fileIndex="0" linenr="52" column="2" str="FMEM_LOG"/>
+    <tok fileIndex="0" linenr="52" column="10" str="("/>
+    <tok fileIndex="0" linenr="52" column="11" str="&quot;\&quot;Normal\&quot;\n Order\n&quot;"/>
+    <tok fileIndex="0" linenr="52" column="33" str=")"/>
+    <tok fileIndex="0" linenr="52" column="34" str=";"/>
+    <tok fileIndex="0" linenr="54" column="2" str="for"/>
+    <tok fileIndex="0" linenr="54" column="6" str="("/>
+    <tok fileIndex="0" linenr="54" column="7" str="i"/>
+    <tok fileIndex="0" linenr="54" column="9" str="="/>
+    <tok fileIndex="0" linenr="54" column="11" str="0"/>
+    <tok fileIndex="0" linenr="54" column="12" str=";"/>
+    <tok fileIndex="0" linenr="54" column="14" str="i"/>
+    <tok fileIndex="0" linenr="54" column="16" str="&lt;"/>
+    <tok fileIndex="0" linenr="54" column="18" str="("/>
+    <tok fileIndex="0" linenr="54" column="19" str="len"/>
+    <tok fileIndex="0" linenr="54" column="23" str="-"/>
+    <tok fileIndex="0" linenr="54" column="25" str="1"/>
+    <tok fileIndex="0" linenr="54" column="26" str=")"/>
+    <tok fileIndex="0" linenr="54" column="27" str=";"/>
+    <tok fileIndex="0" linenr="54" column="29" str="i"/>
+    <tok fileIndex="0" linenr="54" column="30" str="+="/>
+    <tok fileIndex="0" linenr="54" column="32" str="2"/>
+    <tok fileIndex="0" linenr="54" column="33" str=")"/>
+    <tok fileIndex="0" linenr="54" column="35" str="{"/>
+    <tok fileIndex="0" linenr="55" column="3" str="uint16_t"/>
+    <tok fileIndex="0" linenr="55" column="12" str="word"/>
+    <tok fileIndex="0" linenr="55" column="17" str="="/>
+    <tok fileIndex="0" linenr="55" column="19" str="("/>
+    <tok fileIndex="0" linenr="55" column="20" str="("/>
+    <tok fileIndex="0" linenr="55" column="21" str="uint16_t"/>
+    <tok fileIndex="0" linenr="55" column="29" str=")"/>
+    <tok fileIndex="0" linenr="55" column="30" str="addr"/>
+    <tok fileIndex="0" linenr="55" column="34" str="["/>
+    <tok fileIndex="0" linenr="55" column="35" str="i"/>
+    <tok fileIndex="0" linenr="55" column="36" str="]"/>
+    <tok fileIndex="0" linenr="55" column="38" str="&lt;&lt;"/>
+    <tok fileIndex="0" linenr="55" column="41" str="8u"/>
+    <tok fileIndex="0" linenr="55" column="43" str=")"/>
+    <tok fileIndex="0" linenr="55" column="45" str="|"/>
+    <tok fileIndex="0" linenr="56" column="6" str="("/>
+    <tok fileIndex="0" linenr="56" column="7" str="uint16_t"/>
+    <tok fileIndex="0" linenr="56" column="15" str=")"/>
+    <tok fileIndex="0" linenr="56" column="16" str="addr"/>
+    <tok fileIndex="0" linenr="56" column="20" str="["/>
+    <tok fileIndex="0" linenr="56" column="21" str="i"/>
+    <tok fileIndex="0" linenr="56" column="23" str="+"/>
+    <tok fileIndex="0" linenr="56" column="25" str="1u"/>
+    <tok fileIndex="0" linenr="56" column="27" str="]"/>
+    <tok fileIndex="0" linenr="56" column="28" str=";"/>
+    <tok fileIndex="0" linenr="58" column="3" str="FMEM_LOG"/>
+    <tok fileIndex="0" linenr="58" column="11" str="("/>
+    <tok fileIndex="0" linenr="58" column="12" str="&quot;%04x\n&quot;"/>
+    <tok fileIndex="0" linenr="58" column="20" str=","/>
+    <tok fileIndex="0" linenr="58" column="22" str="word"/>
+    <tok fileIndex="0" linenr="58" column="26" str=")"/>
+    <tok fileIndex="0" linenr="58" column="27" str=";"/>
+    <tok fileIndex="0" linenr="60" column="3" str="sum"/>
+    <tok fileIndex="0" linenr="60" column="7" str="+="/>
+    <tok fileIndex="0" linenr="60" column="10" str="word"/>
+    <tok fileIndex="0" linenr="60" column="14" str=";"/>
+    <tok fileIndex="0" linenr="61" column="2" str="}"/>
+    <tok fileIndex="0" linenr="63" column="2" str="/*  Add left-over byte, if any */"/>
+    <tok fileIndex="0" linenr="64" column="2" str="if"/>
+    <tok fileIndex="0" linenr="64" column="5" str="("/>
+    <tok fileIndex="0" linenr="64" column="6" str="i"/>
+    <tok fileIndex="0" linenr="64" column="8" str="&lt;"/>
+    <tok fileIndex="0" linenr="64" column="10" str="len"/>
+    <tok fileIndex="0" linenr="64" column="13" str=")"/>
+    <tok fileIndex="0" linenr="64" column="15" str="{"/>
+    <tok fileIndex="0" linenr="65" column="3" str="sum"/>
+    <tok fileIndex="0" linenr="65" column="7" str="+="/>
+    <tok fileIndex="0" linenr="65" column="10" str="addr"/>
+    <tok fileIndex="0" linenr="65" column="14" str="["/>
+    <tok fileIndex="0" linenr="65" column="15" str="i"/>
+    <tok fileIndex="0" linenr="65" column="16" str="]"/>
+    <tok fileIndex="0" linenr="65" column="17" str=";"/>
+    <tok fileIndex="0" linenr="66" column="2" str="}"/>
+    <tok fileIndex="0" linenr="68" column="2" str="/*  Fold 32-bit sum to 16 bits */"/>
+    <tok fileIndex="0" linenr="69" column="2" str="while"/>
+    <tok fileIndex="0" linenr="69" column="8" str="("/>
+    <tok fileIndex="0" linenr="69" column="9" str="("/>
+    <tok fileIndex="0" linenr="69" column="10" str="sum"/>
+    <tok fileIndex="0" linenr="69" column="14" str="&gt;&gt;"/>
+    <tok fileIndex="0" linenr="69" column="17" str="16u"/>
+    <tok fileIndex="0" linenr="69" column="20" str=")"/>
+    <tok fileIndex="0" linenr="69" column="22" str="&gt;"/>
+    <tok fileIndex="0" linenr="69" column="24" str="0u"/>
+    <tok fileIndex="0" linenr="69" column="26" str=")"/>
+    <tok fileIndex="0" linenr="69" column="28" str="{"/>
+    <tok fileIndex="0" linenr="70" column="3" str="sum"/>
+    <tok fileIndex="0" linenr="70" column="7" str="="/>
+    <tok fileIndex="0" linenr="70" column="9" str="("/>
+    <tok fileIndex="0" linenr="70" column="10" str="sum"/>
+    <tok fileIndex="0" linenr="70" column="14" str="&amp;"/>
+    <tok fileIndex="0" linenr="70" column="16" str="0xFFFFu"/>
+    <tok fileIndex="0" linenr="70" column="23" str=")"/>
+    <tok fileIndex="0" linenr="70" column="25" str="+"/>
+    <tok fileIndex="0" linenr="70" column="27" str="("/>
+    <tok fileIndex="0" linenr="70" column="28" str="sum"/>
+    <tok fileIndex="0" linenr="70" column="32" str="&gt;&gt;"/>
+    <tok fileIndex="0" linenr="70" column="35" str="16u"/>
+    <tok fileIndex="0" linenr="70" column="38" str=")"/>
+    <tok fileIndex="0" linenr="70" column="39" str=";"/>
+    <tok fileIndex="0" linenr="71" column="2" str="}"/>
+    <tok fileIndex="0" linenr="73" column="2" str="FMEM_LOG"/>
+    <tok fileIndex="0" linenr="73" column="10" str="("/>
+    <tok fileIndex="0" linenr="73" column="11" str="&quot;-----\n%04x\n\n&quot;"/>
+    <tok fileIndex="0" linenr="73" column="28" str=","/>
+    <tok fileIndex="0" linenr="73" column="30" str="("/>
+    <tok fileIndex="0" linenr="73" column="31" str="uint16_t"/>
+    <tok fileIndex="0" linenr="73" column="39" str=")"/>
+    <tok fileIndex="0" linenr="73" column="40" str="sum"/>
+    <tok fileIndex="0" linenr="73" column="43" str=")"/>
+    <tok fileIndex="0" linenr="73" column="44" str=";"/>
+    <tok fileIndex="0" linenr="75" column="2" str="return"/>
+    <tok fileIndex="0" linenr="75" column="9" str="~"/>
+    <tok fileIndex="0" linenr="75" column="10" str="sum"/>
+    <tok fileIndex="0" linenr="75" column="13" str=";"/>
+    <tok fileIndex="0" linenr="76" column="1" str="}"/>
+    <tok fileIndex="0" linenr="78" column="1" str="void"/>
+    <tok fileIndex="0" linenr="78" column="6" str="fmem_test_csum_region"/>
+    <tok fileIndex="0" linenr="78" column="27" str="("/>
+    <tok fileIndex="0" linenr="78" column="28" str="void"/>
+    <tok fileIndex="0" linenr="78" column="32" str=")"/>
+    <tok fileIndex="0" linenr="79" column="1" str="{"/>
+    <tok fileIndex="0" linenr="80" column="2" str="uint8_t"/>
+    <tok fileIndex="0" linenr="80" column="10" str="buf"/>
+    <tok fileIndex="0" linenr="80" column="13" str="["/>
+    <tok fileIndex="0" linenr="80" column="14" str="]"/>
+    <tok fileIndex="0" linenr="80" column="16" str="="/>
+    <tok fileIndex="0" linenr="80" column="18" str="{"/>
+    <tok fileIndex="0" linenr="80" column="19" str="0x00"/>
+    <tok fileIndex="0" linenr="80" column="23" str=","/>
+    <tok fileIndex="0" linenr="80" column="25" str="0x01"/>
+    <tok fileIndex="0" linenr="80" column="29" str=","/>
+    <tok fileIndex="0" linenr="80" column="31" str="0xf2"/>
+    <tok fileIndex="0" linenr="80" column="35" str=","/>
+    <tok fileIndex="0" linenr="80" column="37" str="0x03"/>
+    <tok fileIndex="0" linenr="80" column="41" str=","/>
+    <tok fileIndex="0" linenr="80" column="43" str="0xf4"/>
+    <tok fileIndex="0" linenr="80" column="47" str=","/>
+    <tok fileIndex="0" linenr="81" column="5" str="0xf5"/>
+    <tok fileIndex="0" linenr="81" column="9" str=","/>
+    <tok fileIndex="0" linenr="81" column="11" str="0xf6"/>
+    <tok fileIndex="0" linenr="81" column="15" str=","/>
+    <tok fileIndex="0" linenr="81" column="17" str="0xf7"/>
+    <tok fileIndex="0" linenr="81" column="21" str=","/>
+    <tok fileIndex="0" linenr="81" column="23" str="0x00"/>
+    <tok fileIndex="0" linenr="81" column="27" str=","/>
+    <tok fileIndex="0" linenr="81" column="29" str="0x00"/>
+    <tok fileIndex="0" linenr="81" column="33" str="}"/>
+    <tok fileIndex="0" linenr="81" column="34" str=";"/>
+    <tok fileIndex="0" linenr="82" column="2" str="uint8_t"/>
+    <tok fileIndex="0" linenr="82" column="10" str="sumbuf"/>
+    <tok fileIndex="0" linenr="82" column="16" str="["/>
+    <tok fileIndex="0" linenr="82" column="17" str="]"/>
+    <tok fileIndex="0" linenr="82" column="19" str="="/>
+    <tok fileIndex="0" linenr="82" column="21" str="{"/>
+    <tok fileIndex="0" linenr="82" column="22" str="0x00"/>
+    <tok fileIndex="0" linenr="82" column="26" str=","/>
+    <tok fileIndex="0" linenr="82" column="28" str="0x00"/>
+    <tok fileIndex="0" linenr="82" column="32" str="}"/>
+    <tok fileIndex="0" linenr="82" column="33" str=";"/>
+    <tok fileIndex="0" linenr="84" column="2" str="/*uint8_t buf[] = {xx    0x13, 0x37, 0xC0, 0xDE,xx    0x15, 0x4A, 0xD0, 0x6Exx};*/"/>
+    <tok fileIndex="0" linenr="89" column="2" str="uint16_t"/>
+    <tok fileIndex="0" linenr="89" column="11" str="complement"/>
+    <tok fileIndex="0" linenr="89" column="22" str="="/>
+    <tok fileIndex="0" linenr="89" column="24" str="fmem_csum_region"/>
+    <tok fileIndex="0" linenr="89" column="40" str="("/>
+    <tok fileIndex="0" linenr="89" column="41" str="buf"/>
+    <tok fileIndex="0" linenr="89" column="44" str=","/>
+    <tok fileIndex="0" linenr="89" column="46" str="8u"/>
+    <tok fileIndex="0" linenr="89" column="48" str=")"/>
+    <tok fileIndex="0" linenr="89" column="49" str=";"/>
+    <tok fileIndex="0" linenr="90" column="2" str="buf"/>
+    <tok fileIndex="0" linenr="90" column="5" str="["/>
+    <tok fileIndex="0" linenr="90" column="6" str="8"/>
+    <tok fileIndex="0" linenr="90" column="7" str="]"/>
+    <tok fileIndex="0" linenr="90" column="14" str="="/>
+    <tok fileIndex="0" linenr="90" column="16" str="("/>
+    <tok fileIndex="0" linenr="90" column="17" str="complement"/>
+    <tok fileIndex="0" linenr="90" column="28" str="&gt;&gt;"/>
+    <tok fileIndex="0" linenr="90" column="31" str="8u"/>
+    <tok fileIndex="0" linenr="90" column="33" str=")"/>
+    <tok fileIndex="0" linenr="90" column="35" str="&amp;"/>
+    <tok fileIndex="0" linenr="90" column="37" str="0xFFu"/>
+    <tok fileIndex="0" linenr="90" column="42" str=";"/>
+    <tok fileIndex="0" linenr="91" column="2" str="buf"/>
+    <tok fileIndex="0" linenr="91" column="5" str="["/>
+    <tok fileIndex="0" linenr="91" column="6" str="9"/>
+    <tok fileIndex="0" linenr="91" column="7" str="]"/>
+    <tok fileIndex="0" linenr="91" column="14" str="="/>
+    <tok fileIndex="0" linenr="91" column="16" str="("/>
+    <tok fileIndex="0" linenr="91" column="17" str="complement"/>
+    <tok fileIndex="0" linenr="91" column="28" str="&gt;&gt;"/>
+    <tok fileIndex="0" linenr="91" column="31" str="0u"/>
+    <tok fileIndex="0" linenr="91" column="33" str=")"/>
+    <tok fileIndex="0" linenr="91" column="35" str="&amp;"/>
+    <tok fileIndex="0" linenr="91" column="37" str="0xFFu"/>
+    <tok fileIndex="0" linenr="91" column="42" str=";"/>
+    <tok fileIndex="0" linenr="93" column="2" str="/* 0, or 1&apos;s complement: ~FFFF */"/>
+    <tok fileIndex="0" linenr="94" column="2" str="assert"/>
+    <tok fileIndex="0" linenr="94" column="8" str="("/>
+    <tok fileIndex="0" linenr="94" column="9" str="fmem_csum_region"/>
+    <tok fileIndex="0" linenr="94" column="25" str="("/>
+    <tok fileIndex="0" linenr="94" column="26" str="buf"/>
+    <tok fileIndex="0" linenr="94" column="29" str=","/>
+    <tok fileIndex="0" linenr="94" column="31" str="10u"/>
+    <tok fileIndex="0" linenr="94" column="34" str=")"/>
+    <tok fileIndex="0" linenr="94" column="36" str="=="/>
+    <tok fileIndex="0" linenr="94" column="39" str="0u"/>
+    <tok fileIndex="0" linenr="94" column="41" str=")"/>
+    <tok fileIndex="0" linenr="94" column="42" str=";"/>
+    <tok fileIndex="0" linenr="95" column="1" str="}"/>
+  </rawtokens>
+  <suppressions>
+  </suppressions>
+<dump cfg="">
+  <standards>
+    <c version="c89"/>
+    <cpp version="c++26"/>
+  </standards>
+  <macro-usage>
+    <macro name="FMEM_LOG" file="fmem.h" line="39" column="9" usefile="fmem.h" useline="52" usecolumn="2" is-known-value="true"/>
+    <macro name="FMEM_LOG" file="fmem.h" line="39" column="9" usefile="fmem.h" useline="58" usecolumn="3" is-known-value="true"/>
+    <macro name="FMEM_LOG" file="fmem.h" line="39" column="9" usefile="fmem.h" useline="73" usecolumn="2" is-known-value="true"/>
+    <macro name="FMEM_LOG" file="fmem.h" line="39" column="9" usefile="fmem.h" useline="38" usecolumn="9" is-known-value="true"/>
+  </macro-usage>
+  <directivelist>
+    <directive file="fmem.h" linenr="34" str="#include &lt;assert.h&gt;">
+      <token column="1" str="#"/>
+      <token column="2" str="include"/>
+      <token column="10" str="&lt;assert.h&gt;"/>
+    </directive>
+    <directive file="fmem.h" linenr="35" str="#include &lt;stdint.h&gt;">
+      <token column="1" str="#"/>
+      <token column="2" str="include"/>
+      <token column="10" str="&lt;stdint.h&gt;"/>
+    </directive>
+    <directive file="fmem.h" linenr="36" str="#include &lt;stdio.h&gt;">
+      <token column="1" str="#"/>
+      <token column="2" str="include"/>
+      <token column="10" str="&lt;stdio.h&gt;"/>
+    </directive>
+    <directive file="fmem.h" linenr="38" str="#ifndef FMEM_LOG">
+      <token column="1" str="#"/>
+      <token column="2" str="ifndef"/>
+      <token column="9" str="FMEM_LOG"/>
+    </directive>
+    <directive file="fmem.h" linenr="39" str="#define FMEM_LOG (void)">
+      <token column="1" str="#"/>
+      <token column="2" str="define"/>
+      <token column="9" str="FMEM_LOG"/>
+      <token column="18" str="("/>
+      <token column="19" str="void"/>
+      <token column="23" str=")"/>
+    </directive>
+    <directive file="fmem.h" linenr="40" str="#endif">
+      <token column="1" str="#"/>
+      <token column="2" str="endif"/>
+    </directive>
+  </directivelist>
+  <tokenlist>
+    <token id="15a810c6710" file="fmem.h" linenr="44" column="1" str="uint16_t" scope="15a80cad340" type="name"/>
+    <token id="15a810c6510" file="fmem.h" linenr="44" column="10" str="fmem_csum_region" scope="15a80cad340" type="name" function="15a81098560"/>
+    <token id="15a810c6490" file="fmem.h" linenr="44" column="26" str="(" scope="15a80cad340" link="15a810c5e10" values="15a80c60710" valueType-type="short" valueType-sign="unsigned" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a810c6690" file="fmem.h" linenr="44" column="27" str="const" scope="15a80cad340" type="name"/>
+    <token id="15a810c6190" file="fmem.h" linenr="44" column="33" str="uint8_t" scope="15a80cad340" type="name"/>
+    <token id="15a810c5910" file="fmem.h" linenr="44" column="41" str="*" scope="15a80cad340" type="op" isArithmeticalOp="true"/>
+    <token id="15a810c5d90" file="fmem.h" linenr="44" column="42" str="src" scope="15a80cad340" type="name" varId="1" exprId="1" variable="15a810b79a0" valueType-type="char" valueType-sign="unsigned" valueType-pointer="1" valueType-constness="1" valueType-reference="None"/>
+    <token id="15a810c5810" file="fmem.h" linenr="44" column="45" str="," scope="15a80cad340"/>
+    <token id="15a810c5f90" file="fmem.h" linenr="44" column="47" str="const" scope="15a80cad340" type="name"/>
+    <token id="15a810c5b10" file="fmem.h" linenr="44" column="53" str="uint32_t" scope="15a80cad340" type="name"/>
+    <token id="15a810c5b90" file="fmem.h" linenr="44" column="62" str="len" scope="15a80cad340" type="name" varId="2" exprId="2" variable="15a810b81f0" values="15a80c60d90" valueType-type="int" valueType-sign="unsigned" valueType-constness="1" valueType-reference="None"/>
+    <token id="15a810c5e10" file="fmem.h" linenr="44" column="65" str=")" scope="15a80cad340" link="15a810c6490"/>
+    <token id="15a810c6590" file="fmem.h" linenr="45" column="1" str="{" scope="15a80c53d30" link="15a80f7d8d0"/>
+    <token id="15a810c5990" file="fmem.h" linenr="46" column="2" str="uint32_t" scope="15a80c53d30" type="name"/>
+    <token id="15a810c6110" file="fmem.h" linenr="46" column="11" str="i" scope="15a80c53d30" type="name" varId="3" exprId="3" variable="15a810b8110" values="15a80c60730" valueType-type="int" valueType-sign="unsigned" valueType-reference="None"/>
+    <token id="15a810c6610" file="fmem.h" linenr="46" column="12" str=";" scope="15a80c53d30"/>
+    <token id="15a810c5a10" file="fmem.h" linenr="50" column="11" str="uint32_t" scope="15a80c53d30" type="name"/>
+    <token id="15a810c6310" file="fmem.h" linenr="50" column="20" str="sum" scope="15a80c53d30" type="name" varId="4" exprId="4" variable="15a810b80a0" values="15a80c612d0" valueType-type="int" valueType-sign="unsigned" valueType-reference="None"/>
+    <token id="15a810c6390" file="fmem.h" linenr="50" column="24" str=";" scope="15a80c53d30" isSplittedVarDeclEq="true"/>
+    <token id="15a80c686d0" file="fmem.h" linenr="50" column="20" str="sum" scope="15a80c53d30" type="name" varId="4" exprId="4" variable="15a810b80a0" values="15a80c610d0" astParent="15a80c68ed0" valueType-type="int" valueType-sign="unsigned" valueType-reference="None"/>
+    <token id="15a80c68ed0" file="fmem.h" linenr="50" column="24" str="=" scope="15a80c53d30" type="op" isAssignmentOp="true" values="15a8101a7c0" astOperand1="15a80c686d0" astOperand2="15a810c5a90" valueType-type="int" valueType-sign="unsigned" valueType-reference="None"/>
+    <token id="15a810c5a90" file="fmem.h" linenr="50" column="26" str="0u" scope="15a80c53d30" type="number" isInt="true" values="15a8101a420" astParent="15a80c68ed0" valueType-type="int" valueType-sign="unsigned" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a810c5c10" file="fmem.h" linenr="50" column="28" str=";" scope="15a80c53d30"/>
+    <token id="15a810c5c90" file="fmem.h" linenr="52" column="2" str="(" scope="15a80c53d30" isCast="true" macroName="FMEM_LOG" link="15a810c5d10" exprId="1073741835" astOperand1="15a810c6090" valueType-type="void" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a810c6210" file="fmem.h" linenr="52" column="2" str="void" scope="15a80c53d30" type="name" macroName="FMEM_LOG"/>
+    <token id="15a810c5d10" file="fmem.h" linenr="52" column="2" str=")" scope="15a80c53d30" macroName="FMEM_LOG" link="15a810c5c90"/>
+    <token id="15a810c6010" file="fmem.h" linenr="52" column="10" str="(" scope="15a80c53d30" link="15a810c6290"/>
+    <token id="15a810c6090" file="fmem.h" linenr="52" column="11" str="&quot;\&quot;Normal\&quot;\n Order\n&quot;" scope="15a80c53d30" type="string" strlen="16" exprId="1073741834" values="15a80c608d0" astParent="15a810c5c90" valueType-type="char" valueType-bits="0" valueType-pointer="1" valueType-constness="1" valueType-reference="None"/>
+    <token id="15a810c6290" file="fmem.h" linenr="52" column="33" str=")" scope="15a80c53d30" link="15a810c6010"/>
+    <token id="15a810c6410" file="fmem.h" linenr="52" column="34" str=";" scope="15a80c53d30"/>
+    <token id="15a80f781a0" file="fmem.h" linenr="54" column="2" str="for" scope="15a80c53d30" type="name" astParent="15a80f78220"/>
+    <token id="15a80f78220" file="fmem.h" linenr="54" column="6" str="(" scope="15a80c53d30" link="15a80f79020" astOperand1="15a80f781a0" astOperand2="15a80f77920"/>
+    <token id="15a80f78420" file="fmem.h" linenr="54" column="7" str="i" scope="15a80c53d30" type="name" varId="3" exprId="3" variable="15a810b8110" values="15a80c60f50" astParent="15a80f785a0" valueType-type="int" valueType-sign="unsigned" valueType-reference="None"/>
+    <token id="15a80f785a0" file="fmem.h" linenr="54" column="9" str="=" scope="15a80c53d30" type="op" isAssignmentOp="true" values="15a8101aa00" astParent="15a80f77920" astOperand1="15a80f78420" astOperand2="15a80f78020" valueType-type="int" valueType-sign="unsigned" valueType-reference="None"/>
+    <token id="15a80f78020" file="fmem.h" linenr="54" column="11" str="0" scope="15a80c53d30" type="number" isInt="true" values="15a8101a820" astParent="15a80f785a0" valueType-type="int" valueType-sign="signed" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a80f77920" file="fmem.h" linenr="54" column="12" str=";" scope="15a80c53d30" astParent="15a80f78220" astOperand1="15a80f785a0" astOperand2="15a80f78fa0"/>
+    <token id="15a80f78820" file="fmem.h" linenr="54" column="14" str="i" scope="15a80c53d30" type="name" varId="3" exprId="3" variable="15a810b8110" values="15a80c612b0" astParent="15a80f77c20" valueType-type="int" valueType-sign="unsigned" valueType-reference="None"/>
+    <token id="15a80f77c20" file="fmem.h" linenr="54" column="16" str="&lt;" scope="15a80c53d30" type="op" isComparisonOp="true" exprId="1073741838" values="15a80c60e90" astParent="15a80f78fa0" astOperand1="15a80f78820" astOperand2="15a80f784a0" valueType-type="bool" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a80f77ba0" file="fmem.h" linenr="54" column="18" str="(" scope="15a80c53d30" link="15a80f779a0"/>
+    <token id="15a80f78ba0" file="fmem.h" linenr="54" column="19" str="len" scope="15a80c53d30" type="name" varId="2" exprId="2" variable="15a810b81f0" values="15a80c613b0" astParent="15a80f784a0" valueType-type="int" valueType-sign="unsigned" valueType-constness="1" valueType-reference="None"/>
+    <token id="15a80f784a0" file="fmem.h" linenr="54" column="23" str="-" scope="15a80c53d30" type="op" isArithmeticalOp="true" exprId="1073741837" values="15a80c60eb0" astParent="15a80f77c20" astOperand1="15a80f78ba0" astOperand2="15a80f78720" valueType-type="int" valueType-sign="unsigned" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a80f78720" file="fmem.h" linenr="54" column="25" str="1" scope="15a80c53d30" type="number" isInt="true" values="15a8101a3a0" astParent="15a80f784a0" valueType-type="int" valueType-sign="signed" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a80f779a0" file="fmem.h" linenr="54" column="26" str=")" scope="15a80c53d30" link="15a80f77ba0"/>
+    <token id="15a80f78fa0" file="fmem.h" linenr="54" column="27" str=";" scope="15a80c53d30" exprId="1073741841" astParent="15a80f77920" astOperand1="15a80f77c20" astOperand2="15a80f77a20"/>
+    <token id="15a80f788a0" file="fmem.h" linenr="54" column="29" str="i" scope="15a80c53d30" type="name" varId="3" exprId="3" variable="15a810b8110" values="15a80c61530" astParent="15a80f77a20" valueType-type="int" valueType-sign="unsigned" valueType-reference="None"/>
+    <token id="15a80f77a20" file="fmem.h" linenr="54" column="30" str="+=" scope="15a80c53d30" type="op" isAssignmentOp="true" exprId="1073741840" values="15a80c60f90" astParent="15a80f78fa0" astOperand1="15a80f788a0" astOperand2="15a80f78c20" valueType-type="int" valueType-sign="unsigned" valueType-reference="None"/>
+    <token id="15a80f78c20" file="fmem.h" linenr="54" column="32" str="2" scope="15a80c53d30" type="number" isInt="true" values="15a8101aa40" astParent="15a80f77a20" valueType-type="int" valueType-sign="signed" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a80f79020" file="fmem.h" linenr="54" column="33" str=")" scope="15a80c53d30" link="15a80f78220"/>
+    <token id="15a80f78620" file="fmem.h" linenr="54" column="35" str="{" scope="15a80c53ec0" link="15a80f79420"/>
+    <token id="15a80f77aa0" file="fmem.h" linenr="55" column="3" str="uint16_t" scope="15a80c53ec0" type="name"/>
+    <token id="15a80f78920" file="fmem.h" linenr="55" column="12" str="word" scope="15a80c53ec0" type="name" varId="5" exprId="5" variable="15a810b7850" values="15a80c61190" valueType-type="short" valueType-sign="unsigned" valueType-reference="None"/>
+    <token id="15a80f77ea0" file="fmem.h" linenr="55" column="17" str=";" scope="15a80c53ec0" isSplittedVarDeclEq="true"/>
+    <token id="15a80c67dd0" file="fmem.h" linenr="55" column="12" str="word" scope="15a80c53ec0" type="name" varId="5" exprId="5" variable="15a810b7850" values="15a80c61370" astParent="15a80c680d0" valueType-type="short" valueType-sign="unsigned" valueType-reference="None"/>
+    <token id="15a80c680d0" file="fmem.h" linenr="55" column="17" str="=" scope="15a80c53ec0" type="op" isAssignmentOp="true" exprId="1073741852" values="15a80c61490" astOperand1="15a80c67dd0" astOperand2="15a80f78b20" valueType-type="short" valueType-sign="unsigned" valueType-reference="None"/>
+    <token id="15a80f79120" file="fmem.h" linenr="55" column="19" str="(" scope="15a80c53ec0" link="15a80f77d20"/>
+    <token id="15a80f786a0" file="fmem.h" linenr="55" column="20" str="(" scope="15a80c53ec0" isCast="true" link="15a80f794a0" exprId="1073741844" values="15a80c61210" astParent="15a80f77ca0" astOperand1="15a80f780a0" valueType-type="short" valueType-sign="unsigned" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a80f77b20" file="fmem.h" linenr="55" column="21" str="uint16_t" scope="15a80c53ec0" type="name"/>
+    <token id="15a80f794a0" file="fmem.h" linenr="55" column="29" str=")" scope="15a80c53ec0" link="15a80f786a0"/>
+    <token id="15a80f782a0" file="fmem.h" linenr="55" column="30" str="addr" scope="15a80c53ec0" type="name" exprId="18" astParent="15a80f780a0"/>
+    <token id="15a80f780a0" file="fmem.h" linenr="55" column="34" str="[" scope="15a80c53ec0" link="15a80f79320" exprId="19" astParent="15a80f786a0" astOperand1="15a80f782a0" astOperand2="15a80f79520"/>
+    <token id="15a80f79520" file="fmem.h" linenr="55" column="35" str="i" scope="15a80c53ec0" type="name" varId="3" exprId="3" variable="15a810b8110" values="15a80c60f70" astParent="15a80f780a0" valueType-type="int" valueType-sign="unsigned" valueType-reference="None"/>
+    <token id="15a80f79320" file="fmem.h" linenr="55" column="36" str="]" scope="15a80c53ec0" link="15a80f780a0"/>
+    <token id="15a80f77ca0" file="fmem.h" linenr="55" column="38" str="&lt;&lt;" scope="15a80c53ec0" type="op" isArithmeticalOp="true" exprId="1073741846" astParent="15a80f78b20" astOperand1="15a80f786a0" astOperand2="15a80f78120" valueType-type="int" valueType-sign="signed" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a80f78120" file="fmem.h" linenr="55" column="41" str="8u" scope="15a80c53ec0" type="number" isInt="true" values="15a8101aa60" astParent="15a80f77ca0" valueType-type="int" valueType-sign="unsigned" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a80f77d20" file="fmem.h" linenr="55" column="43" str=")" scope="15a80c53ec0" link="15a80f79120"/>
+    <token id="15a80f78b20" file="fmem.h" linenr="55" column="45" str="|" scope="15a80c53ec0" type="op" exprId="1073741851" astParent="15a80c680d0" astOperand1="15a80f77ca0" astOperand2="15a80f77620" valueType-type="int" valueType-sign="signed" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a80f77620" file="fmem.h" linenr="56" column="6" str="(" scope="15a80c53ec0" isCast="true" link="15a80f789a0" exprId="1073741850" values="15a80c60fb0" astParent="15a80f78b20" astOperand1="15a80f793a0" valueType-type="short" valueType-sign="unsigned" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a80f792a0" file="fmem.h" linenr="56" column="7" str="uint16_t" scope="15a80c53ec0" type="name"/>
+    <token id="15a80f789a0" file="fmem.h" linenr="56" column="15" str=")" scope="15a80c53ec0" link="15a80f77620"/>
+    <token id="15a80f78320" file="fmem.h" linenr="56" column="16" str="addr" scope="15a80c53ec0" type="name" exprId="18" astParent="15a80f793a0"/>
+    <token id="15a80f793a0" file="fmem.h" linenr="56" column="20" str="[" scope="15a80c53ec0" link="15a80f776a0" exprId="1073741849" astParent="15a80f77620" astOperand1="15a80f78320" astOperand2="15a80f78ea0"/>
+    <token id="15a80f78ca0" file="fmem.h" linenr="56" column="21" str="i" scope="15a80c53ec0" type="name" varId="3" exprId="3" variable="15a810b8110" values="15a80c60ed0" astParent="15a80f78ea0" valueType-type="int" valueType-sign="unsigned" valueType-reference="None"/>
+    <token id="15a80f78ea0" file="fmem.h" linenr="56" column="23" str="+" scope="15a80c53ec0" type="op" isArithmeticalOp="true" exprId="1073741848" values="15a80c610b0" astParent="15a80f793a0" astOperand1="15a80f78ca0" astOperand2="15a80f77da0" valueType-type="int" valueType-sign="unsigned" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a80f77da0" file="fmem.h" linenr="56" column="25" str="1u" scope="15a80c53ec0" type="number" isInt="true" values="15a8101aae0" astParent="15a80f78ea0" valueType-type="int" valueType-sign="unsigned" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a80f776a0" file="fmem.h" linenr="56" column="27" str="]" scope="15a80c53ec0" link="15a80f793a0"/>
+    <token id="15a80f79220" file="fmem.h" linenr="56" column="28" str=";" scope="15a80c53ec0"/>
+    <token id="15a80f783a0" file="fmem.h" linenr="58" column="3" str="(" scope="15a80c53ec0" isCast="true" macroName="FMEM_LOG" link="15a80f787a0" exprId="1073741855" values="15a80c61070" astOperand1="15a80f78da0" valueType-type="void" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a80f78520" file="fmem.h" linenr="58" column="3" str="void" scope="15a80c53ec0" type="name" macroName="FMEM_LOG"/>
+    <token id="15a80f787a0" file="fmem.h" linenr="58" column="3" str=")" scope="15a80c53ec0" macroName="FMEM_LOG" link="15a80f783a0"/>
+    <token id="15a80f77e20" file="fmem.h" linenr="58" column="11" str="(" scope="15a80c53ec0" link="15a80f78f20"/>
+    <token id="15a80f777a0" file="fmem.h" linenr="58" column="12" str="&quot;%04x\n&quot;" scope="15a80c53ec0" type="string" strlen="5" exprId="1073741853" values="15a80c60810" astParent="15a80f78da0" valueType-type="char" valueType-bits="0" valueType-pointer="1" valueType-constness="1" valueType-reference="None"/>
+    <token id="15a80f78da0" file="fmem.h" linenr="58" column="20" str="," scope="15a80c53ec0" exprId="1073741854" values="15a80c614d0" astParent="15a80f783a0" astOperand1="15a80f777a0" astOperand2="15a80f78e20"/>
+    <token id="15a80f78e20" file="fmem.h" linenr="58" column="22" str="word" scope="15a80c53ec0" type="name" varId="5" exprId="5" variable="15a810b7850" values="15a80c60ef0" astParent="15a80f78da0" valueType-type="short" valueType-sign="unsigned" valueType-reference="None"/>
+    <token id="15a80f78f20" file="fmem.h" linenr="58" column="26" str=")" scope="15a80c53ec0" link="15a80f77e20"/>
+    <token id="15a80f78a20" file="fmem.h" linenr="58" column="27" str=";" scope="15a80c53ec0"/>
+    <token id="15a80f78aa0" file="fmem.h" linenr="60" column="3" str="sum" scope="15a80c53ec0" type="name" varId="4" exprId="4" variable="15a810b80a0" values="15a80c61130" astParent="15a80f78d20" valueType-type="int" valueType-sign="unsigned" valueType-reference="None"/>
+    <token id="15a80f78d20" file="fmem.h" linenr="60" column="7" str="+=" scope="15a80c53ec0" type="op" isAssignmentOp="true" exprId="1073741856" values="15a80c61090" astOperand1="15a80f78aa0" astOperand2="15a80f790a0" valueType-type="int" valueType-sign="unsigned" valueType-reference="None"/>
+    <token id="15a80f790a0" file="fmem.h" linenr="60" column="10" str="word" scope="15a80c53ec0" type="name" varId="5" exprId="5" variable="15a810b7850" values="15a80c61390" astParent="15a80f78d20" valueType-type="short" valueType-sign="unsigned" valueType-reference="None"/>
+    <token id="15a80f791a0" file="fmem.h" linenr="60" column="14" str=";" scope="15a80c53ec0"/>
+    <token id="15a80f79420" file="fmem.h" linenr="61" column="2" str="}" scope="15a80c53ec0" link="15a80f78620"/>
+    <token id="15a80f77720" file="fmem.h" linenr="64" column="2" str="if" scope="15a80c53d30" type="name" astParent="15a80f77820"/>
+    <token id="15a80f77820" file="fmem.h" linenr="64" column="5" str="(" scope="15a80c53d30" link="15a80f7dc50" astOperand1="15a80f77720" astOperand2="15a80f77f20"/>
+    <token id="15a80f778a0" file="fmem.h" linenr="64" column="6" str="i" scope="15a80c53d30" type="name" varId="3" exprId="3" variable="15a810b8110" values="15a80c613d0" astParent="15a80f77f20" valueType-type="int" valueType-sign="unsigned" valueType-reference="None"/>
+    <token id="15a80f77f20" file="fmem.h" linenr="64" column="8" str="&lt;" scope="15a80c53d30" type="op" isComparisonOp="true" exprId="1073741857" values="15a80c612f0" astParent="15a80f77820" astOperand1="15a80f778a0" astOperand2="15a80f77fa0" valueType-type="bool" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a80f77fa0" file="fmem.h" linenr="64" column="10" str="len" scope="15a80c53d30" type="name" varId="2" exprId="2" variable="15a810b81f0" values="15a80c613f0" astParent="15a80f77f20" valueType-type="int" valueType-sign="unsigned" valueType-constness="1" valueType-reference="None"/>
+    <token id="15a80f7dc50" file="fmem.h" linenr="64" column="13" str=")" scope="15a80c53d30" link="15a80f77820"/>
+    <token id="15a80f7f450" file="fmem.h" linenr="64" column="15" str="{" scope="15a80c54050" link="15a80f7ecd0"/>
+    <token id="15a80f7da50" file="fmem.h" linenr="65" column="3" str="sum" scope="15a80c54050" type="name" varId="4" exprId="4" variable="15a810b80a0" values="15a80c60f10" astParent="15a80f7df50" valueType-type="int" valueType-sign="unsigned" valueType-reference="None"/>
+    <token id="15a80f7df50" file="fmem.h" linenr="65" column="7" str="+=" scope="15a80c54050" type="op" isAssignmentOp="true" exprId="1073741858" values="15a80c610f0" astOperand1="15a80f7da50" astOperand2="15a80f7f250" valueType-type="int" valueType-sign="unsigned" valueType-reference="None"/>
+    <token id="15a80f7f4d0" file="fmem.h" linenr="65" column="10" str="addr" scope="15a80c54050" type="name" exprId="18" astParent="15a80f7f250"/>
+    <token id="15a80f7f250" file="fmem.h" linenr="65" column="14" str="[" scope="15a80c54050" link="15a80f7e4d0" exprId="19" astParent="15a80f7df50" astOperand1="15a80f7f4d0" astOperand2="15a80f7e3d0"/>
+    <token id="15a80f7e3d0" file="fmem.h" linenr="65" column="15" str="i" scope="15a80c54050" type="name" varId="3" exprId="3" variable="15a810b8110" values="15a80c61310" astParent="15a80f7f250" valueType-type="int" valueType-sign="unsigned" valueType-reference="None"/>
+    <token id="15a80f7e4d0" file="fmem.h" linenr="65" column="16" str="]" scope="15a80c54050" link="15a80f7f250"/>
+    <token id="15a80f7e850" file="fmem.h" linenr="65" column="17" str=";" scope="15a80c54050"/>
+    <token id="15a80f7ecd0" file="fmem.h" linenr="66" column="2" str="}" scope="15a80c54050" link="15a80f7f450"/>
+    <token id="15a80f7e550" file="fmem.h" linenr="69" column="2" str="while" scope="15a80c53d30" type="name" astParent="15a80f7edd0"/>
+    <token id="15a80f7edd0" file="fmem.h" linenr="69" column="8" str="(" scope="15a80c53d30" link="15a80f7e5d0" astOperand1="15a80f7e550" astOperand2="15a80f7f350"/>
+    <token id="15a80f7f550" file="fmem.h" linenr="69" column="9" str="(" scope="15a80c53d30" link="15a80f7ec50"/>
+    <token id="15a80f7e450" file="fmem.h" linenr="69" column="10" str="sum" scope="15a80c53d30" type="name" varId="4" exprId="4" variable="15a810b80a0" values="15a80c61330" astParent="15a80f7dbd0" valueType-type="int" valueType-sign="unsigned" valueType-reference="None"/>
+    <token id="15a80f7dbd0" file="fmem.h" linenr="69" column="14" str="&gt;&gt;" scope="15a80c53d30" type="op" isArithmeticalOp="true" exprId="36" values="15a80c61290" astParent="15a80f7f350" astOperand1="15a80f7e450" astOperand2="15a80f7ea50" valueType-type="int" valueType-sign="unsigned" valueType-reference="None"/>
+    <token id="15a80f7ea50" file="fmem.h" linenr="69" column="17" str="16u" scope="15a80c53d30" type="number" isInt="true" values="15a8101ab00" astParent="15a80f7dbd0" valueType-type="int" valueType-sign="unsigned" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a80f7ec50" file="fmem.h" linenr="69" column="20" str=")" scope="15a80c53d30" link="15a80f7f550"/>
+    <token id="15a80f7f350" file="fmem.h" linenr="69" column="22" str="&gt;" scope="15a80c53d30" type="op" isComparisonOp="true" exprId="1073741862" values="15a80c61230" astParent="15a80f7edd0" astOperand1="15a80f7dbd0" astOperand2="15a80f7ed50" valueType-type="bool" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a80f7ed50" file="fmem.h" linenr="69" column="24" str="0u" scope="15a80c53d30" type="number" isInt="true" values="15a8101a6c0" astParent="15a80f7f350" valueType-type="int" valueType-sign="unsigned" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a80f7e5d0" file="fmem.h" linenr="69" column="26" str=")" scope="15a80c53d30" link="15a80f7edd0"/>
+    <token id="15a80f7e650" file="fmem.h" linenr="69" column="28" str="{" scope="15a80c541e0" link="15a80f7e9d0"/>
+    <token id="15a80f7d650" file="fmem.h" linenr="70" column="3" str="sum" scope="15a80c541e0" type="name" varId="4" exprId="4" variable="15a810b80a0" values="15a80c61430" astParent="15a80f7ebd0" valueType-type="int" valueType-sign="unsigned" valueType-reference="None"/>
+    <token id="15a80f7ebd0" file="fmem.h" linenr="70" column="7" str="=" scope="15a80c541e0" type="op" isAssignmentOp="true" exprId="1073741866" values="15a80c61450" astOperand1="15a80f7d650" astOperand2="15a80f7dad0" valueType-type="int" valueType-sign="unsigned" valueType-reference="None"/>
+    <token id="15a80f7e1d0" file="fmem.h" linenr="70" column="9" str="(" scope="15a80c541e0" link="15a80f7e6d0"/>
+    <token id="15a80f7e350" file="fmem.h" linenr="70" column="10" str="sum" scope="15a80c541e0" type="name" varId="4" exprId="4" variable="15a810b80a0" values="15a80c61470" astParent="15a80f7db50" valueType-type="int" valueType-sign="unsigned" valueType-reference="None"/>
+    <token id="15a80f7db50" file="fmem.h" linenr="70" column="14" str="&amp;" scope="15a80c541e0" type="op" exprId="1073741864" values="15a80c60e50" astParent="15a80f7dad0" astOperand1="15a80f7e350" astOperand2="15a80f7ee50" valueType-type="int" valueType-sign="unsigned" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a80f7ee50" file="fmem.h" linenr="70" column="16" str="0xFFFFu" scope="15a80c541e0" type="number" isInt="true" values="15a8101ab20" astParent="15a80f7db50" valueType-type="int" valueType-sign="unsigned" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a80f7e6d0" file="fmem.h" linenr="70" column="23" str=")" scope="15a80c541e0" link="15a80f7e1d0"/>
+    <token id="15a80f7dad0" file="fmem.h" linenr="70" column="25" str="+" scope="15a80c541e0" type="op" isArithmeticalOp="true" exprId="1073741865" values="15a80c611d0" astParent="15a80f7ebd0" astOperand1="15a80f7db50" astOperand2="15a80f7e950" valueType-type="int" valueType-sign="unsigned" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a80f7dcd0" file="fmem.h" linenr="70" column="27" str="(" scope="15a80c541e0" link="15a80f7d750"/>
+    <token id="15a80f7e7d0" file="fmem.h" linenr="70" column="28" str="sum" scope="15a80c541e0" type="name" varId="4" exprId="4" variable="15a810b80a0" values="15a80c60df0" astParent="15a80f7e950" valueType-type="int" valueType-sign="unsigned" valueType-reference="None"/>
+    <token id="15a80f7e950" file="fmem.h" linenr="70" column="32" str="&gt;&gt;" scope="15a80c541e0" type="op" isArithmeticalOp="true" exprId="36" values="15a80c615b0" astParent="15a80f7dad0" astOperand1="15a80f7e7d0" astOperand2="15a80f7eb50" valueType-type="int" valueType-sign="unsigned" valueType-reference="None"/>
+    <token id="15a80f7eb50" file="fmem.h" linenr="70" column="35" str="16u" scope="15a80c541e0" type="number" isInt="true" values="15a8101a760" astParent="15a80f7e950" valueType-type="int" valueType-sign="unsigned" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a80f7d750" file="fmem.h" linenr="70" column="38" str=")" scope="15a80c541e0" link="15a80f7dcd0"/>
+    <token id="15a80f7eed0" file="fmem.h" linenr="70" column="39" str=";" scope="15a80c541e0"/>
+    <token id="15a80f7e9d0" file="fmem.h" linenr="71" column="2" str="}" scope="15a80c541e0" link="15a80f7e650"/>
+    <token id="15a80f7ead0" file="fmem.h" linenr="73" column="2" str="(" scope="15a80c53d30" isCast="true" macroName="FMEM_LOG" link="15a80f7ef50" exprId="1073741870" values="15a80c614b0" astOperand1="15a80f7d850" valueType-type="void" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a80f7e750" file="fmem.h" linenr="73" column="2" str="void" scope="15a80c53d30" type="name" macroName="FMEM_LOG"/>
+    <token id="15a80f7ef50" file="fmem.h" linenr="73" column="2" str=")" scope="15a80c53d30" macroName="FMEM_LOG" link="15a80f7ead0"/>
+    <token id="15a80f7f050" file="fmem.h" linenr="73" column="10" str="(" scope="15a80c53d30" link="15a80f7f150"/>
+    <token id="15a80f7efd0" file="fmem.h" linenr="73" column="11" str="&quot;-----\n%04x\n\n&quot;" scope="15a80c53d30" type="string" strlen="12" exprId="1073741867" values="15a80c607d0" astParent="15a80f7d850" valueType-type="char" valueType-bits="0" valueType-pointer="1" valueType-constness="1" valueType-reference="None"/>
+    <token id="15a80f7d850" file="fmem.h" linenr="73" column="28" str="," scope="15a80c53d30" exprId="1073741869" values="15a80c61110" astParent="15a80f7ead0" astOperand1="15a80f7efd0" astOperand2="15a80f7f0d0"/>
+    <token id="15a80f7f0d0" file="fmem.h" linenr="73" column="30" str="(" scope="15a80c53d30" isCast="true" link="15a80f7e8d0" exprId="1073741868" values="15a80c61250" astParent="15a80f7d850" astOperand1="15a80f7f3d0" valueType-type="short" valueType-sign="unsigned" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a80f7d7d0" file="fmem.h" linenr="73" column="31" str="uint16_t" scope="15a80c53d30" type="name"/>
+    <token id="15a80f7e8d0" file="fmem.h" linenr="73" column="39" str=")" scope="15a80c53d30" link="15a80f7f0d0"/>
+    <token id="15a80f7f3d0" file="fmem.h" linenr="73" column="40" str="sum" scope="15a80c53d30" type="name" varId="4" exprId="4" variable="15a810b80a0" values="15a80c61010" astParent="15a80f7f0d0" valueType-type="int" valueType-sign="unsigned" valueType-reference="None"/>
+    <token id="15a80f7f150" file="fmem.h" linenr="73" column="43" str=")" scope="15a80c53d30" link="15a80f7f050"/>
+    <token id="15a80f7d6d0" file="fmem.h" linenr="73" column="44" str=";" scope="15a80c53d30"/>
+    <token id="15a80f7f1d0" file="fmem.h" linenr="75" column="2" str="return" scope="15a80c53d30" type="name" values="15a80c60e30" astOperand1="15a80f7e250" valueType-type="short" valueType-sign="unsigned" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a80f7e250" file="fmem.h" linenr="75" column="9" str="~" scope="15a80c53d30" type="op" exprId="1073741871" values="15a80c60f30" astParent="15a80f7f1d0" astOperand1="15a80f7de50" valueType-type="int" valueType-sign="unsigned" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a80f7de50" file="fmem.h" linenr="75" column="10" str="sum" scope="15a80c53d30" type="name" varId="4" exprId="4" variable="15a810b80a0" values="15a80c60fd0" astParent="15a80f7e250" valueType-type="int" valueType-sign="unsigned" valueType-reference="None"/>
+    <token id="15a80f7f2d0" file="fmem.h" linenr="75" column="13" str=";" scope="15a80c53d30"/>
+    <token id="15a80f7d8d0" file="fmem.h" linenr="76" column="1" str="}" scope="15a80c53d30" link="15a810c6590"/>
+    <token id="15a80f7d950" file="fmem.h" linenr="78" column="1" str="void" scope="15a80cad340" type="name"/>
+    <token id="15a80f7d9d0" file="fmem.h" linenr="78" column="6" str="fmem_test_csum_region" scope="15a80cad340" type="name" function="15a81098ce0"/>
+    <token id="15a80f7dd50" file="fmem.h" linenr="78" column="27" str="(" scope="15a80cad340" isRemovedVoidParameter="true" link="15a80f7ddd0" valueType-type="void" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a80f7ddd0" file="fmem.h" linenr="78" column="32" str=")" scope="15a80cad340" link="15a80f7dd50"/>
+    <token id="15a80f7ded0" file="fmem.h" linenr="79" column="1" str="{" scope="15a80c54370" link="15a80c691d0"/>
+    <token id="15a80f7dfd0" file="fmem.h" linenr="80" column="2" str="uint8_t" scope="15a80c54370" type="name"/>
+    <token id="15a80f7e050" file="fmem.h" linenr="80" column="10" str="buf" scope="15a80c54370" type="name" varId="6" exprId="6" variable="15a810b78c0" values="15a80c614f0" astParent="15a80f7e0d0" valueType-type="char" valueType-sign="unsigned" valueType-pointer="1" valueType-reference="None"/>
+    <token id="15a80f7e0d0" file="fmem.h" linenr="80" column="13" str="[" scope="15a80c54370" link="15a80f7e2d0" exprId="1073741873" astParent="15a80c59880" astOperand1="15a80f7e050" astOperand2="15a80c69450" valueType-type="char" valueType-sign="unsigned" valueType-pointer="1" valueType-reference="None"/>
+    <token id="15a80c69450" file="fmem.h" linenr="80" column="0" str="10" scope="15a80c54370" type="number" isInt="true" values="15a8101a340" astParent="15a80f7e0d0" valueType-type="int" valueType-sign="signed" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a80f7e2d0" file="fmem.h" linenr="80" column="14" str="]" scope="15a80c54370" link="15a80f7e0d0"/>
+    <token id="15a80c59880" file="fmem.h" linenr="80" column="16" str="=" scope="15a80c54370" type="op" isAssignmentOp="true" exprId="1073741892" astOperand1="15a80f7e0d0" astOperand2="15a80c58f00" valueType-type="char" valueType-sign="unsigned" valueType-pointer="1" valueType-reference="None"/>
+    <token id="15a80c58f00" file="fmem.h" linenr="80" column="18" str="{" scope="15a80c54370" link="15a80c59a00" exprId="1073741891" astParent="15a80c59880" astOperand1="15a80c58e00"/>
+    <token id="15a80c59a80" file="fmem.h" linenr="80" column="19" str="0x00" scope="15a80c54370" type="number" isInt="true" values="15a8101a360" astParent="15a80c59980" valueType-type="int" valueType-sign="signed" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a80c59980" file="fmem.h" linenr="80" column="23" str="," scope="15a80c54370" exprId="1073741876" astParent="15a80c5ac80" astOperand1="15a80c59a80" astOperand2="15a80c59800"/>
+    <token id="15a80c59800" file="fmem.h" linenr="80" column="25" str="0x01" scope="15a80c54370" type="number" isInt="true" values="15a8101a3c0" astParent="15a80c59980" valueType-type="int" valueType-sign="signed" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a80c5ac80" file="fmem.h" linenr="80" column="29" str="," scope="15a80c54370" exprId="1073741878" astParent="15a80c59400" astOperand1="15a80c59980" astOperand2="15a80c5aa80"/>
+    <token id="15a80c5aa80" file="fmem.h" linenr="80" column="31" str="0xf2" scope="15a80c54370" type="number" isInt="true" values="15a8101a400" astParent="15a80c5ac80" valueType-type="int" valueType-sign="signed" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a80c59400" file="fmem.h" linenr="80" column="35" str="," scope="15a80c54370" exprId="1073741880" astParent="15a80c59480" astOperand1="15a80c5ac80" astOperand2="15a80c59900"/>
+    <token id="15a80c59900" file="fmem.h" linenr="80" column="37" str="0x03" scope="15a80c54370" type="number" isInt="true" values="15a8101a460" astParent="15a80c59400" valueType-type="int" valueType-sign="signed" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a80c59480" file="fmem.h" linenr="80" column="41" str="," scope="15a80c54370" exprId="1073741882" astParent="15a80c58d80" astOperand1="15a80c59400" astOperand2="15a80c5a280"/>
+    <token id="15a80c5a280" file="fmem.h" linenr="80" column="43" str="0xf4" scope="15a80c54370" type="number" isInt="true" values="15a8101c1c0" astParent="15a80c59480" valueType-type="int" valueType-sign="signed" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a80c58d80" file="fmem.h" linenr="80" column="47" str="," scope="15a80c54370" exprId="1073741884" astParent="15a80c59f80" astOperand1="15a80c59480" astOperand2="15a80c5aa00"/>
+    <token id="15a80c5aa00" file="fmem.h" linenr="81" column="5" str="0xf5" scope="15a80c54370" type="number" isInt="true" values="15a8101be20" astParent="15a80c58d80" valueType-type="int" valueType-sign="signed" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a80c59f80" file="fmem.h" linenr="81" column="9" str="," scope="15a80c54370" exprId="1073741886" astParent="15a80c5ab00" astOperand1="15a80c58d80" astOperand2="15a80c59780"/>
+    <token id="15a80c59780" file="fmem.h" linenr="81" column="11" str="0xf6" scope="15a80c54370" type="number" isInt="true" values="15a8101bee0" astParent="15a80c59f80" valueType-type="int" valueType-sign="signed" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a80c5ab00" file="fmem.h" linenr="81" column="15" str="," scope="15a80c54370" exprId="1073741888" astParent="15a80c5a600" astOperand1="15a80c59f80" astOperand2="15a80c5a300"/>
+    <token id="15a80c5a300" file="fmem.h" linenr="81" column="17" str="0xf7" scope="15a80c54370" type="number" isInt="true" values="15a8101bf00" astParent="15a80c5ab00" valueType-type="int" valueType-sign="signed" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a80c5a600" file="fmem.h" linenr="81" column="21" str="," scope="15a80c54370" exprId="1073741889" astParent="15a80c58e00" astOperand1="15a80c5ab00" astOperand2="15a80c59500"/>
+    <token id="15a80c59500" file="fmem.h" linenr="81" column="23" str="0x00" scope="15a80c54370" type="number" isInt="true" values="15a8101bfc0" astParent="15a80c5a600" valueType-type="int" valueType-sign="signed" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a80c58e00" file="fmem.h" linenr="81" column="27" str="," scope="15a80c54370" exprId="1073741890" astParent="15a80c58f00" astOperand1="15a80c5a600" astOperand2="15a80c5a980"/>
+    <token id="15a80c5a980" file="fmem.h" linenr="81" column="29" str="0x00" scope="15a80c54370" type="number" isInt="true" values="15a8101c020" astParent="15a80c58e00" valueType-type="int" valueType-sign="signed" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a80c59a00" file="fmem.h" linenr="81" column="33" str="}" scope="15a80c54370" link="15a80c58f00"/>
+    <token id="15a80c5a080" file="fmem.h" linenr="81" column="34" str=";" scope="15a80c54370"/>
+    <token id="15a80c5a380" file="fmem.h" linenr="82" column="2" str="uint8_t" scope="15a80c54370" type="name"/>
+    <token id="15a80c58f80" file="fmem.h" linenr="82" column="10" str="sumbuf" scope="15a80c54370" type="name" varId="7" exprId="7" variable="15a810b8180" values="15a80c61550" astParent="15a80c5ab80" valueType-type="char" valueType-sign="unsigned" valueType-pointer="1" valueType-reference="None"/>
+    <token id="15a80c5ab80" file="fmem.h" linenr="82" column="16" str="[" scope="15a80c54370" link="15a80c59180" exprId="1073741894" astParent="15a80c59000" astOperand1="15a80c58f80" astOperand2="15a80c696d0" valueType-type="char" valueType-sign="unsigned" valueType-pointer="1" valueType-reference="None"/>
+    <token id="15a80c696d0" file="fmem.h" linenr="82" column="0" str="2" scope="15a80c54370" type="number" isInt="true" values="15a8101c040" astParent="15a80c5ab80" valueType-type="int" valueType-sign="signed" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a80c59180" file="fmem.h" linenr="82" column="17" str="]" scope="15a80c54370" link="15a80c5ab80"/>
+    <token id="15a80c59000" file="fmem.h" linenr="82" column="19" str="=" scope="15a80c54370" type="op" isAssignmentOp="true" exprId="1073741897" astOperand1="15a80c5ab80" astOperand2="15a80c5a500" valueType-type="char" valueType-sign="unsigned" valueType-pointer="1" valueType-reference="None"/>
+    <token id="15a80c5a500" file="fmem.h" linenr="82" column="21" str="{" scope="15a80c54370" link="15a80c59d00" exprId="1073741896" astParent="15a80c59000" astOperand1="15a80c5a680"/>
+    <token id="15a80c5a580" file="fmem.h" linenr="82" column="22" str="0x00" scope="15a80c54370" type="number" isInt="true" values="15a8101c080" astParent="15a80c5a680" valueType-type="int" valueType-sign="signed" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a80c5a680" file="fmem.h" linenr="82" column="26" str="," scope="15a80c54370" exprId="1073741895" astParent="15a80c5a500" astOperand1="15a80c5a580" astOperand2="15a80c59b00"/>
+    <token id="15a80c59b00" file="fmem.h" linenr="82" column="28" str="0x00" scope="15a80c54370" type="number" isInt="true" values="15a8101c0a0" astParent="15a80c5a680" valueType-type="int" valueType-sign="signed" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a80c59d00" file="fmem.h" linenr="82" column="32" str="}" scope="15a80c54370" link="15a80c5a500"/>
+    <token id="15a80c59b80" file="fmem.h" linenr="82" column="33" str=";" scope="15a80c54370"/>
+    <token id="15a80c59e80" file="fmem.h" linenr="89" column="2" str="uint16_t" scope="15a80c54370" type="name"/>
+    <token id="15a80c5a900" file="fmem.h" linenr="89" column="11" str="complement" scope="15a80c54370" type="name" varId="8" exprId="8" variable="15a810b7930" values="15a80c61150" valueType-type="short" valueType-sign="unsigned" valueType-reference="None"/>
+    <token id="15a80c59f00" file="fmem.h" linenr="89" column="22" str=";" scope="15a80c54370" isSplittedVarDeclEq="true"/>
+    <token id="15a80c68750" file="fmem.h" linenr="89" column="11" str="complement" scope="15a80c54370" type="name" varId="8" exprId="8" variable="15a810b7930" values="15a80c60ff0" astParent="15a80c67ed0" valueType-type="short" valueType-sign="unsigned" valueType-reference="None"/>
+    <token id="15a80c67ed0" file="fmem.h" linenr="89" column="22" str="=" scope="15a80c54370" type="op" isAssignmentOp="true" exprId="1073741902" values="15a80c61570" astOperand1="15a80c68750" astOperand2="15a80c59580" valueType-type="short" valueType-sign="unsigned" valueType-reference="None"/>
+    <token id="15a80c59600" file="fmem.h" linenr="89" column="24" str="fmem_csum_region" scope="15a80c54370" type="name" function="15a81098560" astParent="15a80c59580"/>
+    <token id="15a80c59580" file="fmem.h" linenr="89" column="40" str="(" scope="15a80c54370" link="15a80c58e80" exprId="1073741901" values="15a80c61270" astParent="15a80c67ed0" astOperand1="15a80c59600" astOperand2="15a80c59d80" valueType-type="short" valueType-sign="unsigned" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a80c5a700" file="fmem.h" linenr="89" column="41" str="buf" scope="15a80c54370" type="name" varId="6" exprId="6" variable="15a810b78c0" values="15a80c61590" astParent="15a80c59d80" valueType-type="char" valueType-sign="unsigned" valueType-pointer="1" valueType-reference="None"/>
+    <token id="15a80c59d80" file="fmem.h" linenr="89" column="44" str="," scope="15a80c54370" exprId="1073741900" astParent="15a80c59580" astOperand1="15a80c5a700" astOperand2="15a80c59680"/>
+    <token id="15a80c59680" file="fmem.h" linenr="89" column="46" str="8u" scope="15a80c54370" type="number" isInt="true" values="15a8101c100" astParent="15a80c59d80" valueType-type="int" valueType-sign="unsigned" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a80c58e80" file="fmem.h" linenr="89" column="48" str=")" scope="15a80c54370" link="15a80c59580"/>
+    <token id="15a80c59700" file="fmem.h" linenr="89" column="49" str=";" scope="15a80c54370"/>
+    <token id="15a80c59c00" file="fmem.h" linenr="90" column="2" str="buf" scope="15a80c54370" type="name" varId="6" exprId="6" variable="15a810b78c0" values="15a80c61170" astParent="15a80c59080" valueType-type="char" valueType-sign="unsigned" valueType-pointer="1" valueType-reference="None"/>
+    <token id="15a80c59080" file="fmem.h" linenr="90" column="5" str="[" scope="15a80c54370" link="15a80c5a000" exprId="1073741904" values="15a80c611b0" astParent="15a80c5a100" astOperand1="15a80c59c00" astOperand2="15a80c59100" valueType-type="char" valueType-sign="unsigned" valueType-reference="None"/>
+    <token id="15a80c59100" file="fmem.h" linenr="90" column="6" str="8" scope="15a80c54370" type="number" isInt="true" values="15a8101c160" astParent="15a80c59080" valueType-type="int" valueType-sign="signed" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a80c5a000" file="fmem.h" linenr="90" column="7" str="]" scope="15a80c54370" link="15a80c59080"/>
+    <token id="15a80c5a100" file="fmem.h" linenr="90" column="14" str="=" scope="15a80c54370" type="op" isAssignmentOp="true" exprId="1073741908" values="15a80c611f0" astOperand1="15a80c59080" astOperand2="15a80c5a200" valueType-type="char" valueType-sign="unsigned" valueType-reference="None"/>
+    <token id="15a80c5a400" file="fmem.h" linenr="90" column="16" str="(" scope="15a80c54370" link="15a80c59200"/>
+    <token id="15a80c5a880" file="fmem.h" linenr="90" column="17" str="complement" scope="15a80c54370" type="name" varId="8" exprId="8" variable="15a810b7930" values="15a80c60dd0" astParent="15a80c5a180" valueType-type="short" valueType-sign="unsigned" valueType-reference="None"/>
+    <token id="15a80c5a180" file="fmem.h" linenr="90" column="28" str="&gt;&gt;" scope="15a80c54370" type="op" isArithmeticalOp="true" exprId="1073741905" astParent="15a80c5a200" astOperand1="15a80c5a880" astOperand2="15a80c5ac00" valueType-type="int" valueType-sign="signed" valueType-reference="None"/>
+    <token id="15a80c5ac00" file="fmem.h" linenr="90" column="31" str="8u" scope="15a80c54370" type="number" isInt="true" values="15a810803e0" astParent="15a80c5a180" valueType-type="int" valueType-sign="unsigned" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a80c59200" file="fmem.h" linenr="90" column="33" str=")" scope="15a80c54370" link="15a80c5a400"/>
+    <token id="15a80c5a200" file="fmem.h" linenr="90" column="35" str="&amp;" scope="15a80c54370" type="op" exprId="1073741907" values="15a80c61ad0" astParent="15a80c5a100" astOperand1="15a80c5a180" astOperand2="15a80c59c80" valueType-type="int" valueType-sign="unsigned" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a80c59c80" file="fmem.h" linenr="90" column="37" str="0xFFu" scope="15a80c54370" type="number" isInt="true" values="15a80c60670" astParent="15a80c5a200" valueType-type="int" valueType-sign="unsigned" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a80c5a780" file="fmem.h" linenr="90" column="42" str=";" scope="15a80c54370"/>
+    <token id="15a80c59280" file="fmem.h" linenr="91" column="2" str="buf" scope="15a80c54370" type="name" varId="6" exprId="6" variable="15a810b78c0" values="15a80c615d0" astParent="15a80c59300" valueType-type="char" valueType-sign="unsigned" valueType-pointer="1" valueType-reference="None"/>
+    <token id="15a80c59300" file="fmem.h" linenr="91" column="5" str="[" scope="15a80c54370" link="15a80c59e00" exprId="1073741910" values="15a80c61990" astParent="15a80c5a480" astOperand1="15a80c59280" astOperand2="15a80c59380" valueType-type="char" valueType-sign="unsigned" valueType-reference="None"/>
+    <token id="15a80c59380" file="fmem.h" linenr="91" column="6" str="9" scope="15a80c54370" type="number" isInt="true" values="15a80c609b0" astParent="15a80c59300" valueType-type="int" valueType-sign="signed" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a80c59e00" file="fmem.h" linenr="91" column="7" str="]" scope="15a80c54370" link="15a80c59300"/>
+    <token id="15a80c5a480" file="fmem.h" linenr="91" column="14" str="=" scope="15a80c54370" type="op" isAssignmentOp="true" exprId="1073741914" values="15a80c61810" astOperand1="15a80c59300" astOperand2="15a80c699d0" valueType-type="char" valueType-sign="unsigned" valueType-reference="None"/>
+    <token id="15a80c5a800" file="fmem.h" linenr="91" column="16" str="(" scope="15a80c54370" link="15a80c68cd0"/>
+    <token id="15a80c69050" file="fmem.h" linenr="91" column="17" str="complement" scope="15a80c54370" type="name" varId="8" exprId="8" variable="15a810b7930" values="15a80c61cb0" astParent="15a80c69850" valueType-type="short" valueType-sign="unsigned" valueType-reference="None"/>
+    <token id="15a80c69850" file="fmem.h" linenr="91" column="28" str="&gt;&gt;" scope="15a80c54370" type="op" isArithmeticalOp="true" exprId="1073741912" values="15a80c61c90" astParent="15a80c699d0" astOperand1="15a80c69050" astOperand2="15a80c69a50" valueType-type="int" valueType-sign="signed" valueType-reference="None"/>
+    <token id="15a80c69a50" file="fmem.h" linenr="91" column="31" str="0u" scope="15a80c54370" type="number" isInt="true" values="15a80c60c90" astParent="15a80c69850" valueType-type="int" valueType-sign="unsigned" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a80c68cd0" file="fmem.h" linenr="91" column="33" str=")" scope="15a80c54370" link="15a80c5a800"/>
+    <token id="15a80c699d0" file="fmem.h" linenr="91" column="35" str="&amp;" scope="15a80c54370" type="op" exprId="1073741913" values="15a80c617d0" astParent="15a80c5a480" astOperand1="15a80c69850" astOperand2="15a80c69250" valueType-type="int" valueType-sign="unsigned" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a80c69250" file="fmem.h" linenr="91" column="37" str="0xFFu" scope="15a80c54370" type="number" isInt="true" values="15a80c60870" astParent="15a80c699d0" valueType-type="int" valueType-sign="unsigned" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a80c67e50" file="fmem.h" linenr="91" column="42" str=";" scope="15a80c54370"/>
+    <token id="15a80c688d0" file="fmem.h" linenr="94" column="2" str="assert" scope="15a80c54370" type="name" astParent="15a80c67f50"/>
+    <token id="15a80c67f50" file="fmem.h" linenr="94" column="8" str="(" scope="15a80c54370" link="15a80c69750" exprId="1073741920" astOperand1="15a80c688d0" astOperand2="15a80c69150" valueType-type="void" valueType-bits="0" valueType-reference="None" valueType-originalTypeName="void"/>
+    <token id="15a80c69ad0" file="fmem.h" linenr="94" column="9" str="fmem_csum_region" scope="15a80c54370" type="name" function="15a81098560" astParent="15a80c69c50"/>
+    <token id="15a80c69c50" file="fmem.h" linenr="94" column="25" str="(" scope="15a80c54370" link="15a80c68e50" exprId="1073741918" values="15a80c61670" astParent="15a80c69150" astOperand1="15a80c69ad0" astOperand2="15a80c697d0" valueType-type="short" valueType-sign="unsigned" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a80c698d0" file="fmem.h" linenr="94" column="26" str="buf" scope="15a80c54370" type="name" varId="6" exprId="6" variable="15a810b78c0" values="15a80c61c70" astParent="15a80c697d0" valueType-type="char" valueType-sign="unsigned" valueType-pointer="1" valueType-reference="None"/>
+    <token id="15a80c697d0" file="fmem.h" linenr="94" column="29" str="," scope="15a80c54370" exprId="1073741917" astParent="15a80c69c50" astOperand1="15a80c698d0" astOperand2="15a80c69650"/>
+    <token id="15a80c69650" file="fmem.h" linenr="94" column="31" str="10u" scope="15a80c54370" type="number" isInt="true" values="15a80c60bf0" astParent="15a80c697d0" valueType-type="int" valueType-sign="unsigned" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a80c68e50" file="fmem.h" linenr="94" column="34" str=")" scope="15a80c54370" link="15a80c69c50"/>
+    <token id="15a80c69150" file="fmem.h" linenr="94" column="36" str="==" scope="15a80c54370" type="op" isComparisonOp="true" exprId="1073741919" values="15a80c61830" astParent="15a80c67f50" astOperand1="15a80c69c50" astOperand2="15a80c684d0" valueType-type="bool" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a80c684d0" file="fmem.h" linenr="94" column="39" str="0u" scope="15a80c54370" type="number" isInt="true" values="15a80c60b50" astParent="15a80c69150" valueType-type="int" valueType-sign="unsigned" valueType-bits="0" valueType-reference="None"/>
+    <token id="15a80c69750" file="fmem.h" linenr="94" column="41" str=")" scope="15a80c54370" link="15a80c67f50"/>
+    <token id="15a80c68dd0" file="fmem.h" linenr="94" column="42" str=";" scope="15a80c54370"/>
+    <token id="15a80c691d0" file="fmem.h" linenr="95" column="1" str="}" scope="15a80c54370" link="15a80f7ded0"/>
+  </tokenlist>
+  <scopes>
+    <scope id="15a80cad340" type="Global">
+      <functionList>
+        <function id="15a81098560" token="15a810c6510" tokenDef="15a810c6510" name="fmem_csum_region" type="Function" access="Public">
+          <arg nr="1" variable="15a810b79a0"/>
+          <arg nr="2" variable="15a810b81f0"/>
+        </function>
+        <function id="15a81098ce0" token="15a80f7d9d0" tokenDef="15a80f7d9d0" name="fmem_test_csum_region" type="Function" access="Public"/>
+      </functionList>
+    </scope>
+    <scope id="15a80c53d30" type="Function" className="fmem_csum_region" bodyStart="15a810c6590" bodyEnd="15a80f7d8d0" nestedIn="15a80cad340" function="15a81098560">
+      <varlist>
+        <var id="15a810b8110"/>
+        <var id="15a810b80a0"/>
+      </varlist>
+    </scope>
+    <scope id="15a80c53ec0" type="For" bodyStart="15a80f78620" bodyEnd="15a80f79420" nestedIn="15a80c53d30">
+      <varlist>
+        <var id="15a810b7850"/>
+      </varlist>
+    </scope>
+    <scope id="15a80c54050" type="If" bodyStart="15a80f7f450" bodyEnd="15a80f7ecd0" nestedIn="15a80c53d30"/>
+    <scope id="15a80c541e0" type="While" bodyStart="15a80f7e650" bodyEnd="15a80f7e9d0" nestedIn="15a80c53d30"/>
+    <scope id="15a80c54370" type="Function" className="fmem_test_csum_region" bodyStart="15a80f7ded0" bodyEnd="15a80c691d0" nestedIn="15a80cad340" function="15a81098ce0">
+      <varlist>
+        <var id="15a810b78c0"/>
+        <var id="15a810b8180"/>
+        <var id="15a810b7930"/>
+      </varlist>
+    </scope>
+  </scopes>
+  <variables>
+    <var id="15a810b7850" nameToken="15a80f78920" typeStartToken="15a80f77aa0" typeEndToken="15a80f77aa0" access="Local" scope="15a80c53ec0" constness="0" volatileness="0" isArray="false" isClass="false" isConst="false" isExtern="false" isPointer="false" isReference="false" isStatic="false" isVolatile="false"/>
+    <var id="15a810b78c0" nameToken="15a80f7e050" typeStartToken="15a80f7dfd0" typeEndToken="15a80f7dfd0" access="Local" scope="15a80c54370" constness="0" volatileness="0" isArray="true" isClass="false" isConst="false" isExtern="false" isPointer="false" isReference="false" isStatic="false" isVolatile="false"/>
+    <var id="15a810b7930" nameToken="15a80c5a900" typeStartToken="15a80c59e80" typeEndToken="15a80c59e80" access="Local" scope="15a80c54370" constness="0" volatileness="0" isArray="false" isClass="false" isConst="false" isExtern="false" isPointer="false" isReference="false" isStatic="false" isVolatile="false"/>
+    <var id="15a810b79a0" nameToken="15a810c5d90" typeStartToken="15a810c6190" typeEndToken="15a810c5910" access="Argument" scope="15a80c53d30" constness="1" volatileness="0" isArray="false" isClass="false" isConst="false" isExtern="false" isPointer="true" isReference="false" isStatic="false" isVolatile="false"/>
+    <var id="15a810b80a0" nameToken="15a810c6310" typeStartToken="15a810c5a10" typeEndToken="15a810c5a10" access="Local" scope="15a80c53d30" constness="0" volatileness="0" isArray="false" isClass="false" isConst="false" isExtern="false" isPointer="false" isReference="false" isStatic="false" isVolatile="false"/>
+    <var id="15a810b8110" nameToken="15a810c6110" typeStartToken="15a810c5990" typeEndToken="15a810c5990" access="Local" scope="15a80c53d30" constness="0" volatileness="0" isArray="false" isClass="false" isConst="false" isExtern="false" isPointer="false" isReference="false" isStatic="false" isVolatile="false"/>
+    <var id="15a810b8180" nameToken="15a80c58f80" typeStartToken="15a80c5a380" typeEndToken="15a80c5a380" access="Local" scope="15a80c54370" constness="0" volatileness="0" isArray="true" isClass="false" isConst="false" isExtern="false" isPointer="false" isReference="false" isStatic="false" isVolatile="false"/>
+    <var id="15a810b81f0" nameToken="15a810c5b90" typeStartToken="15a810c5b10" typeEndToken="15a810c5b10" access="Argument" scope="15a80c53d30" constness="1" volatileness="0" isArray="false" isClass="false" isConst="true" isExtern="false" isPointer="false" isReference="false" isStatic="false" isVolatile="false"/>
+  </variables>
+  <valueflow>
+    <values id="15a80c60710">
+      <value intvalue="18446744073709551615" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="15a80c60d90">
+      <value intvalue="18446744073709551615" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="15a80c60730">
+      <value intvalue="18446744073709551615" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="15a80c612d0">
+      <value intvalue="18446744073709551615" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="15a80c610d0">
+      <value intvalue="18446744073709551615" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="15a8101a7c0">
+      <value intvalue="0" bound="Point" known="true" path="0"/>
+    </values>
+    <values id="15a8101a420">
+      <value intvalue="0" bound="Point" known="true" path="0"/>
+    </values>
+    <values id="15a80c608d0">
+      <value tokvalue="15a810c6090" bound="Point" known="true" path="0"/>
+    </values>
+    <values id="15a80c60f50">
+      <value intvalue="18446744073709551615" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="15a8101aa00">
+      <value intvalue="0" bound="Point" known="true" path="0"/>
+    </values>
+    <values id="15a8101a820">
+      <value intvalue="0" bound="Point" known="true" path="0"/>
+    </values>
+    <values id="15a80c612b0">
+      <value intvalue="18446744073709551615" bound="Upper" impossible="true" path="0"/>
+      <value symbolic="15a80f77fa0" symbolic-delta="-1" bound="Upper" condition-line="64" possible="true" path="0"/>
+      <value symbolic="15a80f77fa0" symbolic-delta="0" bound="Lower" condition-line="64" possible="true" path="0"/>
+      <value intvalue="0" bound="Point" possible="true" path="0"/>
+      <value intvalue="2" bound="Point" possible="true" path="0"/>
+    </values>
+    <values id="15a80c60e90">
+      <value intvalue="-1" bound="Upper" impossible="true" path="0"/>
+      <value intvalue="2" bound="Lower" impossible="true" path="0"/>
+    </values>
+    <values id="15a80c613b0">
+      <value intvalue="18446744073709551615" bound="Upper" impossible="true" path="0"/>
+      <value symbolic="15a80f778a0" symbolic-delta="1" bound="Lower" condition-line="64" possible="true" path="0"/>
+      <value symbolic="15a80f778a0" symbolic-delta="0" bound="Upper" condition-line="64" possible="true" path="0"/>
+      <value intvalue="8" bound="Point" possible="true" path="1"/>
+      <value intvalue="10" bound="Point" possible="true" path="2"/>
+    </values>
+    <values id="15a80c60eb0">
+      <value intvalue="18446744073709551615" bound="Upper" impossible="true" path="0"/>
+      <value intvalue="7" bound="Point" possible="true" path="-1"/>
+      <value intvalue="9" bound="Point" possible="true" path="-1"/>
+    </values>
+    <values id="15a8101a3a0">
+      <value intvalue="1" bound="Point" known="true" path="0"/>
+    </values>
+    <values id="15a80c61530">
+      <value intvalue="18446744073709551615" bound="Upper" impossible="true" path="0"/>
+      <value intvalue="0" bound="Point" possible="true" path="0"/>
+    </values>
+    <values id="15a80c60f90">
+      <value intvalue="18446744073709551615" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="15a8101aa40">
+      <value intvalue="2" bound="Point" known="true" path="0"/>
+    </values>
+    <values id="15a80c61190">
+      <value intvalue="18446744073709551615" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="15a80c61370">
+      <value intvalue="18446744073709551615" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="15a80c61490">
+      <value intvalue="18446744073709551615" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="15a80c61210">
+      <value intvalue="18446744073709551615" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="15a80c60f70">
+      <value intvalue="18446744073709551615" bound="Upper" impossible="true" path="0"/>
+      <value intvalue="0" bound="Point" possible="true" path="0"/>
+    </values>
+    <values id="15a8101aa60">
+      <value intvalue="8" bound="Point" known="true" path="0"/>
+    </values>
+    <values id="15a80c60fb0">
+      <value intvalue="18446744073709551615" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="15a80c60ed0">
+      <value intvalue="18446744073709551615" bound="Upper" impossible="true" path="0"/>
+      <value intvalue="0" bound="Point" possible="true" path="0"/>
+    </values>
+    <values id="15a80c610b0">
+      <value intvalue="0" bound="Upper" impossible="true" path="0"/>
+      <value intvalue="1" bound="Point" possible="true" path="0"/>
+    </values>
+    <values id="15a8101aae0">
+      <value intvalue="1" bound="Point" known="true" path="0"/>
+    </values>
+    <values id="15a80c61070">
+      <value intvalue="-1" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="15a80c60810">
+      <value tokvalue="15a80f777a0" bound="Point" known="true" path="0"/>
+    </values>
+    <values id="15a80c614d0">
+      <value intvalue="-1" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="15a80c60ef0">
+      <value intvalue="18446744073709551615" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="15a80c61130">
+      <value intvalue="18446744073709551615" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="15a80c61090">
+      <value intvalue="18446744073709551615" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="15a80c61390">
+      <value intvalue="18446744073709551615" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="15a80c613d0">
+      <value intvalue="18446744073709551615" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="15a80c612f0">
+      <value intvalue="-1" bound="Upper" impossible="true" path="0"/>
+      <value intvalue="2" bound="Lower" impossible="true" path="0"/>
+    </values>
+    <values id="15a80c613f0">
+      <value intvalue="18446744073709551615" bound="Upper" impossible="true" path="0"/>
+      <value intvalue="8" bound="Point" possible="true" path="1"/>
+      <value intvalue="10" bound="Point" possible="true" path="2"/>
+    </values>
+    <values id="15a80c60f10">
+      <value intvalue="18446744073709551615" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="15a80c610f0">
+      <value intvalue="18446744073709551615" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="15a80c61310">
+      <value intvalue="18446744073709551615" bound="Upper" impossible="true" path="0"/>
+      <value symbolic="15a80f77fa0" symbolic-delta="-1" bound="Upper" condition-line="64" possible="true" path="0"/>
+      <value symbolic="15a80f77fa0" symbolic-delta="0" bound="Lower" condition-line="64" impossible="true" path="0"/>
+      <value intvalue="9" bound="Upper" condition-line="64" possible="true" path="2"/>
+    </values>
+    <values id="15a80c61330">
+      <value intvalue="18446744073709551615" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="15a80c61290">
+      <value intvalue="18446744073709551615" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="15a8101ab00">
+      <value intvalue="16" bound="Point" known="true" path="0"/>
+    </values>
+    <values id="15a80c61230">
+      <value intvalue="-1" bound="Upper" impossible="true" path="0"/>
+      <value intvalue="2" bound="Lower" impossible="true" path="0"/>
+    </values>
+    <values id="15a8101a6c0">
+      <value intvalue="0" bound="Point" known="true" path="0"/>
+    </values>
+    <values id="15a80c61430">
+      <value intvalue="18446744073709551615" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="15a80c61450">
+      <value intvalue="18446744073709551615" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="15a80c61470">
+      <value intvalue="18446744073709551615" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="15a80c60e50">
+      <value intvalue="18446744073709551615" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="15a8101ab20">
+      <value intvalue="65535" bound="Point" known="true" path="0"/>
+    </values>
+    <values id="15a80c611d0">
+      <value intvalue="18446744073709551615" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="15a80c60df0">
+      <value intvalue="18446744073709551615" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="15a80c615b0">
+      <value intvalue="1" bound="Lower" condition-line="69" possible="true" path="0"/>
+      <value intvalue="0" bound="Upper" condition-line="69" impossible="true" path="0"/>
+    </values>
+    <values id="15a8101a760">
+      <value intvalue="16" bound="Point" known="true" path="0"/>
+    </values>
+    <values id="15a80c614b0">
+      <value intvalue="-1" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="15a80c607d0">
+      <value tokvalue="15a80f7efd0" bound="Point" known="true" path="0"/>
+    </values>
+    <values id="15a80c61110">
+      <value intvalue="-1" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="15a80c61250">
+      <value intvalue="18446744073709551615" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="15a80c61010">
+      <value intvalue="18446744073709551615" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="15a80c60e30">
+      <value intvalue="18446744073709551615" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="15a80c60f30">
+      <value intvalue="0" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="15a80c60fd0">
+      <value intvalue="18446744073709551615" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="15a80c614f0">
+      <value intvalue="0" bound="Point" impossible="true" path="0"/>
+    </values>
+    <values id="15a8101a340">
+      <value intvalue="10" bound="Point" known="true" path="0"/>
+    </values>
+    <values id="15a8101a360">
+      <value intvalue="0" bound="Point" known="true" path="0"/>
+    </values>
+    <values id="15a8101a3c0">
+      <value intvalue="1" bound="Point" known="true" path="0"/>
+    </values>
+    <values id="15a8101a400">
+      <value intvalue="242" bound="Point" known="true" path="0"/>
+    </values>
+    <values id="15a8101a460">
+      <value intvalue="3" bound="Point" known="true" path="0"/>
+    </values>
+    <values id="15a8101c1c0">
+      <value intvalue="244" bound="Point" known="true" path="0"/>
+    </values>
+    <values id="15a8101be20">
+      <value intvalue="245" bound="Point" known="true" path="0"/>
+    </values>
+    <values id="15a8101bee0">
+      <value intvalue="246" bound="Point" known="true" path="0"/>
+    </values>
+    <values id="15a8101bf00">
+      <value intvalue="247" bound="Point" known="true" path="0"/>
+    </values>
+    <values id="15a8101bfc0">
+      <value intvalue="0" bound="Point" known="true" path="0"/>
+    </values>
+    <values id="15a8101c020">
+      <value intvalue="0" bound="Point" known="true" path="0"/>
+    </values>
+    <values id="15a80c61550">
+      <value intvalue="0" bound="Point" impossible="true" path="0"/>
+    </values>
+    <values id="15a8101c040">
+      <value intvalue="2" bound="Point" known="true" path="0"/>
+    </values>
+    <values id="15a8101c080">
+      <value intvalue="0" bound="Point" known="true" path="0"/>
+    </values>
+    <values id="15a8101c0a0">
+      <value intvalue="0" bound="Point" known="true" path="0"/>
+    </values>
+    <values id="15a80c61150">
+      <value intvalue="18446744073709551615" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="15a80c60ff0">
+      <value intvalue="18446744073709551615" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="15a80c61570">
+      <value intvalue="0" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="15a80c61270">
+      <value intvalue="0" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="15a80c61590">
+      <value intvalue="0" bound="Point" impossible="true" path="0"/>
+    </values>
+    <values id="15a8101c100">
+      <value intvalue="8" bound="Point" known="true" path="0"/>
+    </values>
+    <values id="15a80c61170">
+      <value intvalue="0" bound="Point" impossible="true" path="0"/>
+    </values>
+    <values id="15a80c611b0">
+      <value intvalue="18446744073709551615" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="15a8101c160">
+      <value intvalue="8" bound="Point" known="true" path="0"/>
+    </values>
+    <values id="15a80c611f0">
+      <value intvalue="18446744073709551615" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="15a80c60dd0">
+      <value intvalue="0" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="15a810803e0">
+      <value intvalue="8" bound="Point" known="true" path="0"/>
+    </values>
+    <values id="15a80c61ad0">
+      <value intvalue="18446744073709551615" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="15a80c60670">
+      <value intvalue="255" bound="Point" known="true" path="0"/>
+    </values>
+    <values id="15a80c615d0">
+      <value intvalue="0" bound="Point" impossible="true" path="0"/>
+    </values>
+    <values id="15a80c61990">
+      <value intvalue="18446744073709551615" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="15a80c609b0">
+      <value intvalue="9" bound="Point" known="true" path="0"/>
+    </values>
+    <values id="15a80c61810">
+      <value intvalue="18446744073709551615" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="15a80c61cb0">
+      <value intvalue="0" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="15a80c61c90">
+      <value symbolic="15a80c69050" symbolic-delta="0" bound="Point" known="true" path="0"/>
+    </values>
+    <values id="15a80c60c90">
+      <value intvalue="0" bound="Point" known="true" path="0"/>
+    </values>
+    <values id="15a80c617d0">
+      <value intvalue="18446744073709551615" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="15a80c60870">
+      <value intvalue="255" bound="Point" known="true" path="0"/>
+    </values>
+    <values id="15a80c61670">
+      <value intvalue="0" bound="Upper" impossible="true" path="0"/>
+    </values>
+    <values id="15a80c61c70">
+      <value intvalue="0" bound="Point" impossible="true" path="0"/>
+    </values>
+    <values id="15a80c60bf0">
+      <value intvalue="10" bound="Point" known="true" path="0"/>
+    </values>
+    <values id="15a80c61830">
+      <value intvalue="0" bound="Point" known="true" path="0"/>
+    </values>
+    <values id="15a80c60b50">
+      <value intvalue="0" bound="Point" known="true" path="0"/>
+    </values>
+  </valueflow>
+</dump>
+</dumps>

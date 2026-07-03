@@ -26,8 +26,9 @@
  * Be free, be wise and take care of yourself!
  * With best wishes and respect, furdog
  */
- 
-#pragma once
+
+#ifndef   TLV_HEADER_GUARD
+#define   TLV_HEADER_GUARD
 
 #include <stdbool.h>
 #include <stdint.h>
@@ -171,3 +172,5 @@ static size_t tlv_buf_get_free_mem_size(struct tlv_buf *self)
 
 	return self->_cap - self->_tail_idx;
 }
+
+#endif /* TLV_HEADER_GUARD */
